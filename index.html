@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GARGANTUA // Relativistic Black Hole</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <header class="hud-header" id="hud-header">
+    <div class="badge" id="hud-badge">INTERSTELLAR // CINEMATIC EDITION</div>
+    <h1>GARGANTUA</h1>
+    <p>드래그로 시점 회전 · 스크롤로 줌 · <span>H</span> 키로 UI 숨기기</p>
+  </header>
+
+  <aside class="hud-panel" id="hud-panel">
+    <div class="control-group">
+      <label>물리 · 색온도 모드</label>
+      <div class="btn-row" id="theme-buttons">
+        <button class="pill active" data-theme="interstellar">🎬 인터스텔라</button>
+        <button class="pill" data-theme="scientific">🔭 실제 물리 고증</button>
+      </div>
+      <div class="mode-desc" id="mode-desc">
+        영화적 예술 각색: 따뜻한 황금·주황 플라즈마와 완화된 도플러 대비로 구현한 시네마틱 가르강튀아.
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>시네마틱 카메라</label>
+      <div class="btn-row" id="camera-buttons">
+        <button class="pill active" data-preset="cinematic">와이드</button>
+        <button class="pill" data-preset="horizon">사건의 지평선</button>
+        <button class="pill" data-preset="vortex">소용돌이</button>
+        <button class="pill" data-preset="edge">수평선 (정면)</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="slider-header">
+        <label for="speed-slider">시간 팽창 속도</label>
+        <span id="speed-value">1.0x</span>
+      </div>
+      <input type="range" id="speed-slider" min="0.0" max="3.0" step="0.1" value="1.0" />
+    </div>
+
+    <div class="control-group">
+      <div class="slider-header">
+        <label for="bloom-slider">광자 블룸 강도</label>
+        <span id="bloom-value">0.62</span>
+      </div>
+      <input type="range" id="bloom-slider" min="0.1" max="1.8" step="0.05" value="0.62" />
+    </div>
+
+    <div class="control-group toggle-row">
+      <label for="autorotate-toggle">자동 공전 카메라</label>
+      <input type="checkbox" id="autorotate-toggle" checked />
+    </div>
+  </aside>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
